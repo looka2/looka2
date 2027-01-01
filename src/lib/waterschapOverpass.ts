@@ -16,8 +16,9 @@ async function fetchWaterschappen(): Promise<
     FeatureCollection<WaterschapPolygon>
 > {
     if (!waterschappenPromise) {
+        const baseUrl = import.meta.env.BASE_URL.replace(/\/$/, "");
         waterschappenPromise = fetch(
-            `${import.meta.env.BASE_URL}waterschappen.geojson`,
+            `${baseUrl}/waterschappen.geojson`,
         ).then(async (response) => {
             if (!response.ok) {
                 throw new Error(
