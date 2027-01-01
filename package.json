@@ -7,7 +7,6 @@
         "build": "astro build",
         "preview": "astro preview",
         "astro": "astro",
-        "export:waterschappen": "node scripts/export-waterschappen.mjs",
         "lint": "eslint --fix src && prettier . --write",
         "test": "vitest"
     },
