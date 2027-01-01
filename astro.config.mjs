@@ -5,6 +5,15 @@ import tailwind from "@astrojs/tailwind";
 import AstroPWA from "@vite-pwa/astro";
 import { defineConfig } from "astro/config";
 
+const [repositoryOwner, repositoryName = "JetLagHideAndSeek"] =
+    (process.env.GITHUB_REPOSITORY ?? "taibeled/JetLagHideAndSeek").split("/");
+const isUserSite =
+    repositoryName.toLowerCase() ===
+    `${repositoryOwner.toLowerCase()}.github.io`;
+const site = `https://${repositoryOwner}.github.io`;
+const base = isUserSite ? "/" : `/${repositoryName}`;
+const assetBase = base === "/" ? base : `${base}/`;
+
 // https://astro.build/config
 export default defineConfig({
     integrations: [
@@ -25,17 +34,17 @@ export default defineConfig({
                     "Automatically generate maps for Jet Lag The Game: Hide and Seek with ease! Simply name the questions and watch the map eliminate hundreds of possibilities in seconds.",
                 icons: [
                     {
-                        src: "https://taibeled.github.io/JetLagHideAndSeek/JLIcon.png",
+                        src: `${site}${assetBase}JLIcon.png`,
                         sizes: "1080x1080",
                         type: "image/png",
                     },
                     {
-                        src: "https://taibeled.github.io/JetLagHideAndSeek/android-chrome-192x192.png",
+                        src: `${site}${assetBase}android-chrome-192x192.png`,
                         sizes: "192x192",
                         type: "image/png",
                     },
                     {
-                        src: "https://taibeled.github.io/JetLagHideAndSeek/android-chrome-512x512.png",
+                        src: `${site}${assetBase}android-chrome-512x512.png`,
                         sizes: "512x512",
                         type: "image/png",
                     },
@@ -47,6 +56,6 @@ export default defineConfig({
     devToolbar: {
         enabled: false,
     },
-    site: "https://taibeled.github.io",
-    base: "JetLagHideAndSeek",
+    site,
+    base,
 });
