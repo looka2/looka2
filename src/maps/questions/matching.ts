@@ -16,6 +16,7 @@ import {
     mapGeoLocation,
     polyGeoJSON,
 } from "@/lib/context";
+import { findWaterschap } from "@/lib/waterschapOverpass";
 import {
     findAdminBoundary,
     findPlacesInZone,
@@ -117,7 +118,6 @@ export const findMatchingPlaces = async (question: MatchingQuestion) => {
         }
     }
 };
-
 export const determineMatchingBoundary = _.memoize(
     async (question: MatchingQuestion) => {
         let boundary;
@@ -153,6 +153,17 @@ export const determineMatchingBoundary = _.memoize(
                 if (!boundary) {
                     toast.error("No boundary found for this zone");
                     throw new Error("No boundary found");
+                }
+                break;
+            }
+            case "waterschap": {
+                boundary = await findWaterschap(question.lat, question.lng);
+
+                if (!boundary) {
+                    toast.error(
+                        "No waterschap boundary found for this location",
+                    );
+                    throw new Error("No waterschap boundary found");
                 }
                 break;
             }
