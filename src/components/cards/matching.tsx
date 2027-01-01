@@ -116,6 +116,14 @@ export const MatchingQuestionComponent = ({
                 </>
             );
             break;
+        case "waterschap":
+            questionSpecific = (
+                <span className="px-2 text-center text-orange-500">
+                    Compares whether the hiding and seeking locations are in
+                    the same waterschap.
+                </span>
+            );
+            break;
         case "same-train-line":
             questionSpecific = (
                 <span className="px-2 text-center text-orange-500">

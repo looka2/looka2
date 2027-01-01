@@ -255,6 +255,7 @@ const zoneMatchingQuestionsSchema = baseMatchingQuestionSchema.extend({
         z
             .literal("letter-zone")
             .describe("Zone Starts With Same Letter Question"),
+        z.literal("waterschap").describe("Waterschap Question"),
     ]),
     cat: z
         .object({

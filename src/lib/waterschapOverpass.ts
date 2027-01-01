@@ -17,7 +17,7 @@ async function fetchWaterschappen(): Promise<
 > {
     if (!waterschappenPromise) {
         waterschappenPromise = fetch(
-            import.meta.env.BASE_URL + "/waterschappen.geojson",
+            `${import.meta.env.BASE_URL}waterschappen.geojson`,
         ).then(async (response) => {
             if (!response.ok) {
                 throw new Error(
