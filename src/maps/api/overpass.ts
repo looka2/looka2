@@ -28,6 +28,13 @@ type TentacleLocationQuery = Pick<
     "lat" | "lng" | "radius" | "unit" | "locationType"
 >;
 
+const normalizeOverpassUrl = (url: string) => {
+    const normalizedUrl = url.trim().replace(/\/+$/, "");
+    return normalizedUrl.endsWith("/api")
+        ? `${normalizedUrl}/interpreter`
+        : normalizedUrl;
+};
+
 export const getOverpassData = async (
     query: string,
     loadingText?: string,
@@ -40,7 +47,7 @@ export const getOverpassData = async (
 
     const primaryBaseUrl =
         selectedHost === "custom"
-            ? customUrl || allHostUrls[0]
+            ? normalizeOverpassUrl(customUrl || allHostUrls[0])
             : selectedHost || allHostUrls[0];
     const fallbackBaseUrls = allHostUrls.filter((h) => h !== primaryBaseUrl);
 

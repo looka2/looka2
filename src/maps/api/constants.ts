@@ -3,6 +3,8 @@ import type { APILocations } from "@/maps/schema";
 export const OVERPASS_HOSTS = {
     "overpass-api.de (official; often slow)":
         "https://overpass-api.de/api/interpreter",
+    "overpass.openstreetmap.fr":
+        "https://overpass.openstreetmap.fr/api/interpreter",
     "private.coffee (unofficial; backup)":
         "https://overpass.private.coffee/api/interpreter",
     "maps.mail.ru (unofficial; fast but sometimes unavailable)":
