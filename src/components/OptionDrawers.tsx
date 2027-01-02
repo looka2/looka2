@@ -400,7 +400,7 @@ export const OptionDrawers = ({ className }: { className?: string }) => {
                     const baseUrl = `${window.location.protocol}//${window.location.host}${window.location.pathname}`;
                     let shareUrl = `${baseUrl}?${HIDING_ZONE_COMPRESSED_URL_PARAM}=${compressedData}`;
 
-                    if ($alwaysUsePastebin || shareUrl.length > 2000) {
+                    if ($alwaysUsePastebin || shareUrl.length > 4000) {
                         if ($pastebinApiKey) {
                             try {
                                 toast.info(
