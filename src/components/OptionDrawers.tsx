@@ -420,17 +420,13 @@ export const OptionDrawers = ({ className }: { className?: string }) => {
                             } catch (error) {
                                 console.error("Pastebin upload failed:", error);
                                 toast.warning(
-                                    "Pastebin upload failed, falling back to file download.",
+                                    "Pastebin upload failed, using a direct URL instead.",
                                 );
-                                saveToFile();
-                                return;
                             }
                         } else {
                             toast.info(
-                                "Data is too large for a URL — saving to file instead.",
+                                "Pastebin is not configured — using a direct URL instead.",
                             );
-                            saveToFile();
-                            return;
                         }
                     }
 
